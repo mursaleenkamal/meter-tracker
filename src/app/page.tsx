@@ -1,3 +1,4 @@
+import RelatedResources from '@/components/RelatedResources'
 import { createClient } from '@/utils/supabase/server'
 import { cookies } from 'next/headers'
 import Link from 'next/link'
@@ -217,6 +218,7 @@ export default async function LandingPage() {
         </section>
       </main>
 
+      <RelatedResources />
       <footer className={styles.footer} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
         <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.88rem' }}>
           <Link href="/tools" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 700 }}>🧰 All Utility Tools Hub</Link>

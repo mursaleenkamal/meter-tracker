@@ -185,6 +185,18 @@ export const ALL_TOOLS: ToolItem[] = [
     cardClass: styles.toolCardSubmeter,
     searchTerms: 'sub meter bill calculator tenant landlord splitter divide units shared meter whatsapp',
   },
+  {
+    id: 'sub-meter-bill-calculator',
+    title: 'Shared Electricity Bill Calculator',
+    description: 'Compare equal and proportional shares of common electricity usage across tenants using one main bill.',
+    href: '/tools/sub-meter-bill-calculator',
+    category: 'Sub-metering & Landlords',
+    filterTag: 'submeter',
+    icon: <Users size={26} color="#10b981" />,
+    badge: 'Shared loads',
+    cardClass: styles.toolCardSubmeter,
+    searchTerms: 'sub meter landlord tenant shared load common area proportional split',
+  },
   // 9. Solar System Sizing & Inverter Calculator
   {
     id: 'solar-system-sizing',
@@ -486,7 +498,7 @@ export default function ToolsGrid({
                   transition: 'all 0.2s ease',
                 }}
               >
-                <span>Explore All 15 Free Utility Tools</span>
+                <span>Explore All {ALL_TOOLS.length} Free Utility Tools</span>
                 <ArrowRight size={18} />
               </Link>
               <div style={{ marginTop: '0.65rem', fontSize: '0.86rem', color: '#64748b' }}>
@@ -513,7 +525,7 @@ export default function ToolsGrid({
               setActiveCategory('all')
             }}
           >
-            Reset Search &amp; Show All 15 Tools
+            Reset Search &amp; Show All {ALL_TOOLS.length} Tools
           </button>
         </div>
       )}

@@ -169,7 +169,7 @@ export default function SubMeterCalculatorPage() {
           Sub-Meter Electricity Bill Calculator Pakistan
         </h1>
         <p className={styles.subtitle}>
-          Landlord aur tenants ke darmian bijli ke bill ki 100% munafas taqseem. K-Electric, LESCO, IESCO, aur MEPCO
+          Common load ka kharcha barabar ya har tenant ke istemal ke hisaab se baantein. K-Electric, LESCO, IESCO, aur MEPCO
           ke main bill ko tamam portions aur common load (water motor) mein aasaani se divide karein.
         </p>
       </section>

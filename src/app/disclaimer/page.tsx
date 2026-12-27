@@ -5,7 +5,8 @@ import { Zap, AlertTriangle } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Disclaimer | Read Meter',
+  title: 'Disclaimer',
+  alternates: { canonical: '/disclaimer' },
   description: 'Legal disclaimer and accuracy notes regarding utility bill calculations and electric meter unit estimations.',
 }
 

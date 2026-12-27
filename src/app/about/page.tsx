@@ -5,7 +5,8 @@ import { Zap, Info, Gauge, Cpu, Bell, ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'About Us | Read Meter Smart Electricity Monitoring',
+  title: 'About Us',
+  alternates: { canonical: '/about' },
   description: 'Learn about Read Meter, our mission to simplify sub-meter electricity tracking, AI OCR photo reading technology, and unit consumption management.',
 }
 

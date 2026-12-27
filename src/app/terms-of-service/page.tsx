@@ -5,7 +5,8 @@ import { Zap, FileText } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Read Meter',
+  title: 'Terms of Service',
+  alternates: { canonical: '/terms-of-service' },
   description: 'Terms of Service and user agreement for Read Meter electric meter unit tracking platform.',
 }
 

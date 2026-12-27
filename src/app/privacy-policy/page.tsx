@@ -5,7 +5,8 @@ import { Zap, ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Read Meter',
+  title: 'Privacy Policy',
+  alternates: { canonical: '/privacy-policy' },
   description: 'Learn how Read Meter protects your personal data, electric meter reading records, and account information in accordance with privacy laws and Google AdSense guidelines.',
 }
 

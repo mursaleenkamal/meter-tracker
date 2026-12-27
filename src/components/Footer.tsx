@@ -1,3 +1,4 @@
+import RelatedResources from '@/components/RelatedResources'
 import React from 'react'
 import Link from 'next/link'
 
@@ -9,6 +10,8 @@ export default function Footer({ maxWidth = '1100px' }: FooterProps) {
   const currentYear = new Date().getFullYear()
 
   return (
+    <>
+      <RelatedResources />
     <footer
       style={{
         width: '100%',
@@ -169,5 +172,6 @@ export default function Footer({ maxWidth = '1100px' }: FooterProps) {
         </div>
       </div>
     </footer>
+    </>
   )
 }
