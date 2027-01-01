@@ -259,25 +259,27 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Interactive CTA Banner */}
         <div className={styles.ctaBox}>
           <h3 className={styles.ctaBoxTitle}>
-            ⚡ Apne Bijli Bill Ka Live Estimate Lagana Chahte Hain?
+            {post.scannerGuide ? 'Read your digital meter photo' : '⚡ Apne Bijli Bill Ka Live Estimate Lagana Chahte Hain?'}
           </h3>
           <p className={styles.ctaBoxText}>
-            Hamara free 200-Unit Protected Slab Calculator aur AI Camera Scanner aap ke bijli meter ki readings ko foran track kar ke expected bill calculate karta hai.
+            {post.scannerGuide
+              ? 'Scan a photo or enter the kWh reading manually in your browser.'
+              : 'Hamara free 200-Unit Protected Slab Calculator aur AI Camera Scanner aap ke bijli meter ki readings ko foran track kar ke expected bill calculate karta hai.'}
           </p>
           <div className={styles.ctaBoxButtons}>
-            <Link
+            {!post.scannerGuide && <Link
               href="/protected-slab-calculator"
               className={styles.navBtnPrimary}
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 1.6rem', fontSize: '1rem' }}
             >
               <Calculator size={18} /> Open Slab Calculator
-            </Link>
+            </Link>}
             <Link
-              href="/guest"
+              href={post.scannerGuide ? '/tools/read-digital-lcd-meter' : '/guest'}
               className={styles.navBtn}
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 1.6rem', fontSize: '1rem', background: 'rgba(255,255,255,0.1)' }}
             >
-              <Camera size={18} /> Scan Meter Dial
+              <Camera size={18} /> {post.scannerGuide ? 'Open Digital Meter Scanner' : 'Scan Meter Dial'}
             </Link>
           </div>
         </div>
