@@ -499,6 +499,12 @@ $$\\text{Total} = 8,800 + 15,200 = \\text{Rs 24,000 (Exact Match!)}$$
 const supabaseOnlyGuideSlugs = new Set([
   'how-to-take-electric-meter-photo-for-scanner',
   'check-electricity-meter-reading-against-bill',
+  'how-to-read-analog-dial-digital-electric-meters-kwh-guide',
+  'october-2026-electricity-bill-saving-hacks-pakistan',
+  'nepra-200-units-protected-slab-6-month-rule-pakistan',
+  'inverter-ac-electricity-units-consumption-pakistan',
+  'kelectric-peak-hours-timings-bill-saving-guide',
+  'landlord-tenant-submeter-billing-calculation-formula',
 ])
 
 export function isSupabaseOnlyGuide(slug: string) {
@@ -522,6 +528,7 @@ function createPublicBlogClient(fresh = false) {
 }
 
 export async function getAllPosts(): Promise<BlogPost[]> {
+  const legacyFallbacks = BLOG_POSTS.filter((post) => !isSupabaseOnlyGuide(post.slug))
   try {
     const supabase = createPublicBlogClient()
     const { data, error } = await supabase
@@ -549,14 +556,14 @@ export async function getAllPosts(): Promise<BlogPost[]> {
         }))
       : []
 
-    // Merge DB posts with static BLOG_POSTS, deduplicating by slug (DB posts take precedence)
+    // Merge published database posts with any eligible legacy fallbacks.
     const dbSlugs = new Set(dbPosts.map((p) => p.slug))
-    const missingStaticPosts = BLOG_POSTS.filter((p) => !dbSlugs.has(p.slug))
+    const missingStaticPosts = legacyFallbacks.filter((p) => !dbSlugs.has(p.slug))
     const merged = [...dbPosts, ...missingStaticPosts]
 
     return merged.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
   } catch {
-    return [...BLOG_POSTS].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    return legacyFallbacks.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
   }
 }
 
