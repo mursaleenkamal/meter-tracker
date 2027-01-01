@@ -1,4 +1,4 @@
-import { createClient } from '@/utils/supabase/server'
+import { createClient } from '@supabase/supabase-js'
 
 export interface BlogPost {
   slug: string
@@ -13,6 +13,8 @@ export interface BlogPost {
   coverImage?: string
   content: string
   scannerGuide?: boolean
+  seoTitle?: string
+  seoDescription?: string
   faqs?: { question: string; answer: string }[]
   status?: 'draft' | 'in_review' | 'published'
 }
@@ -578,9 +580,22 @@ $$\\text{Total} = 8,800 + 15,200 = \\text{Rs 24,000 (Exact Match!)}$$
   },
 ]
 
+function createPublicBlogClient() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: {
+        fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 60 } }),
+      },
+    }
+  )
+}
+
 export async function getAllPosts(): Promise<BlogPost[]> {
   try {
-    const supabase = await createClient()
+    const supabase = createPublicBlogClient()
     const { data, error } = await supabase
       .from('blog_posts')
       .select('*')
@@ -601,6 +616,8 @@ export async function getAllPosts(): Promise<BlogPost[]> {
           content: item.content,
           faqs: item.faqs || [],
           status: item.status,
+          seoTitle: item.seo_meta_title?.trim() || undefined,
+          seoDescription: item.seo_meta_description?.trim() || undefined,
         }))
       : []
 
@@ -611,13 +628,13 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 
     return merged.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
   } catch {
-    return BLOG_POSTS
+    return [...BLOG_POSTS].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
   }
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | undefined> {
   try {
-    const supabase = await createClient()
+    const supabase = createPublicBlogClient()
     const { data, error } = await supabase
       .from('blog_posts')
       .select('*')
@@ -642,6 +659,8 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | undefined>
       content: data.content,
       faqs: data.faqs || [],
       status: data.status,
+      seoTitle: data.seo_meta_title?.trim() || undefined,
+      seoDescription: data.seo_meta_description?.trim() || undefined,
     }
   } catch {
     return BLOG_POSTS.find((p) => p.slug === slug)

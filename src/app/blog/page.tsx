@@ -4,23 +4,14 @@ import styles from './blog.module.css'
 import { getAllPosts } from '@/lib/blogPosts'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { Zap, BookOpen, Clock, Calendar, ArrowRight } from 'lucide-react'
+import { BookOpen, Clock, Calendar, ArrowRight } from 'lucide-react'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.readmeter.online'
 
 export const metadata: Metadata = {
-  title: 'Electricity Bill Saving & Tariff Guides Blog | Read Meter',
+  title: 'Meter Reading, Electricity Bills & Energy Guides',
   description:
-    'Read expert articles, daily electricity tips, K-Electric/LESCO tariff breakdowns, inverter AC consumption guides, and sub-meter billing calculations.',
-  keywords: [
-    'electricity bill saving tips pakistan',
-    'k electric tariff guide 2026',
-    'inverter ac unit consumption',
-    'peak hours pakistan electricity',
-    'submeter calculation formula',
-    'nepra protected slab rules',
-    'read meter blog',
-  ],
+    'Learn how to read electricity meters, compare readings with your bill, estimate appliance usage and split electricity costs with tenants.',
   alternates: {
     canonical: `${siteUrl}/blog`,
   },
@@ -42,9 +33,9 @@ export default async function BlogIndexPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Read Meter Energy & Tariff Blog',
+    name: 'Read Meter Guides',
     url: `${siteUrl}/blog`,
-    description: 'Expert utility billing guides and energy conservation tips in Pakistan.',
+    description: 'Practical guides to meter reading, electricity bills and energy use.',
     hasPart: posts.map((post) => ({
       '@type': 'BlogPosting',
       headline: post.title,
@@ -63,7 +54,7 @@ export default async function BlogIndexPage() {
     <div className={styles.pageContainer}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <Navbar maxWidth="1100px" />
@@ -72,13 +63,13 @@ export default async function BlogIndexPage() {
       <section className={styles.hero}>
         <div className={styles.badge}>
           <BookOpen size={16} />
-          UTILITY GUIDES & DAILY INSIGHTS
+          UTILITY GUIDES
         </div>
         <h1 className={styles.heroTitle}>
-          Electricity Saving & <span>Tariff Guides</span>
+          Meter Reading &amp; <span>Electricity Guides</span>
         </h1>
         <p className={styles.heroSubtitle}>
-          Real data, practical tips, and transparent billing formulas to help you control power consumption and prevent bill shocks.
+          Read your meter, compare your electricity bill, and estimate how much energy your appliances use.
         </p>
       </section>
 
