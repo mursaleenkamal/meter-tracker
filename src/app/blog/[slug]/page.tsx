@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import styles from '../blog.module.css'
-import { getAllPosts, getPostBySlug } from '@/lib/blogPosts'
+import { getAllPosts, getPostBySlug, isSupabaseOnlyGuide } from '@/lib/blogPosts'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { Clock, Calendar, User, Camera, Calculator } from 'lucide-react'
@@ -17,7 +17,7 @@ export const revalidate = 60 // ISR revalidation
 
 export async function generateStaticParams() {
   const posts = await getAllPosts()
-  return posts.map((post) => ({
+  return posts.filter((post) => !isSupabaseOnlyGuide(post.slug)).map((post) => ({
     slug: post.slug,
   }))
 }

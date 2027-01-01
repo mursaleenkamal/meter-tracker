@@ -496,14 +496,26 @@ $$\\text{Total} = 8,800 + 15,200 = \\text{Rs 24,000 (Exact Match!)}$$
   },
 ]
 
-function createPublicBlogClient() {
+const supabaseOnlyGuideSlugs = new Set([
+  'how-to-take-electric-meter-photo-for-scanner',
+  'check-electricity-meter-reading-against-bill',
+])
+
+export function isSupabaseOnlyGuide(slug: string) {
+  return supabaseOnlyGuideSlugs.has(slug)
+}
+
+function createPublicBlogClient(fresh = false) {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       auth: { persistSession: false, autoRefreshToken: false },
       global: {
-        fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 60 } }),
+        fetch: (input, init) => fetch(input, {
+          ...init,
+          next: { revalidate: fresh ? 0 : 60 },
+        }),
       },
     }
   )
@@ -549,8 +561,9 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | undefined> {
+  const fromSupabaseOnly = isSupabaseOnlyGuide(slug)
   try {
-    const supabase = createPublicBlogClient()
+    const supabase = createPublicBlogClient(fromSupabaseOnly)
     const { data, error } = await supabase
       .from('blog_posts')
       .select('*')
@@ -559,7 +572,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | undefined>
       .single()
 
     if (error || !data) {
-      return BLOG_POSTS.find((p) => p.slug === slug)
+      return fromSupabaseOnly ? undefined : BLOG_POSTS.find((p) => p.slug === slug)
     }
 
     return {
@@ -579,6 +592,6 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | undefined>
       seoDescription: data.seo_meta_description?.trim() || undefined,
     }
   } catch {
-    return BLOG_POSTS.find((p) => p.slug === slug)
+    return fromSupabaseOnly ? undefined : BLOG_POSTS.find((p) => p.slug === slug)
   }
 }
