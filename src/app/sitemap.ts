@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next'
+import { connection } from 'next/server'
 import { getAllPosts } from '@/lib/blogPosts'
 
-export const revalidate = 60
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection()
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.readmeter.online'
   // Static routes omit lastModified until a reliable edit date is available.
 
